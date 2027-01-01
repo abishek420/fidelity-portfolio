@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const pages = process.env.GITHUB_PAGES === "1";
+const pages = ["1", "true"].includes(process.env.GITHUB_PAGES || "");
 const basePath = pages ? process.env.NEXT_PUBLIC_BASE_PATH || "/fidelity-portfolio" : "";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
