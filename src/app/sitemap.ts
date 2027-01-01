@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { cases } from "@/content/cases";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency: "monthly", priority });
