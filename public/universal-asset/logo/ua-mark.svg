@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Universal Asset mark: a lens holding a layer stack. Grid 100, stroke 8. -->
+  <circle cx="43" cy="43" r="27" fill="none" stroke="#fff" stroke-width="8"/>
+  <path d="M62.5 62.5 80 80" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M43 28.5 58 36 43 43.5 28 36Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M30 46 43 52.5 56 46" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

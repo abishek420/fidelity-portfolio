@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#24463e" stroke-width="1"/></pattern></defs>
+  <rect width="960" height="600" fill="#102923"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <path d="M60 155V120H95M865 120H900V155M900 445V480H865M95 480H60V445" fill="none" stroke="#4e8974" stroke-width="2"/>
+  <path d="M450 300H510M480 270V330" stroke="#00ba92" stroke-width="2"/>
+  <text x="60" y="62" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#a2bfb3">MEDIA OPTIMIZER</text>
+  <text x="900" y="62" text-anchor="end" font-family="monospace" font-size="16" fill="#00ba92">01</text>
+  <text x="60" y="550" font-family="Arial,sans-serif" font-size="15" letter-spacing="2" fill="#a2bfb3">PROJECT IMAGE / PLACEHOLDER</text>
+</svg>
