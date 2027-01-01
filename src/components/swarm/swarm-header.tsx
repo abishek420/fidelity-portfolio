@@ -23,14 +23,14 @@ const LINKS: { l: string; href: string; img: string; note: string }[] = [
 
 export function SwarmHeader() {
   const path = normalizeRoute(usePathname());
-  const [theme, setTheme] = useState("paper");
+  const [theme, setTheme] = useState("blueprint");
   const [rec, setRec] = useState("off");
   const [snd, setSnd] = useState(false);
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [hot, setHot] = useState(1);
   const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => { setTheme(getPref("theme") || "paper"); setRec(getPref("recruiter") || "off"); setSnd(soundOn()); }, []);
+  useEffect(() => { setTheme(getPref("theme") || "blueprint"); setRec(getPref("recruiter") || "off"); setSnd(soundOn()); }, []);
   // switch in place (no reload, so the page stays exactly where you are); colours fade across
   const flip = () => {
     const v = theme === "paper" ? "blueprint" : "paper", html = document.documentElement;

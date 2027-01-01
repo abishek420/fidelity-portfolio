@@ -26,11 +26,14 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: restores theme, motion and recruiter mode, and decides whether the boot plays.
-const prefs = `try{var d=document.documentElement,s=localStorage;var t=s.getItem('fx-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'blueprint':'paper'}d.dataset.theme=t;var m=s.getItem('fx-motion');if(!m){m=matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'}d.dataset.motion=m;d.dataset.recruiter=s.getItem('fx-recruiter')==='on'?'on':'off';d.dataset.boot=(sessionStorage.getItem('fx-booted')||m==='off'||d.dataset.recruiter==='on')?'done':'pending'}catch(e){}`;
+const prefs = `try{var d=document.documentElement,s=localStorage;var t=s.getItem('fx-theme');if(!t){t='blueprint'}d.dataset.theme=t;var m=s.getItem('fx-motion');if(!m){m=matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'}d.dataset.motion=m;d.dataset.recruiter=s.getItem('fx-recruiter')==='on'?'on':'off';d.dataset.boot=(sessionStorage.getItem('fx-booted')||m==='off'||d.dataset.recruiter==='on')?'done':'pending'}catch(e){}`;
+
+// phones: the browser bar matches the default Charcoal theme
+export const viewport = { themeColor: "#121212", colorScheme: "dark" as const };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="paper" data-motion="on" data-recruiter="off" data-boot="pending" suppressHydrationWarning>
+    <html lang="en" data-theme="blueprint" data-motion="on" data-recruiter="off" data-boot="pending" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: prefs }} />
       </head>
