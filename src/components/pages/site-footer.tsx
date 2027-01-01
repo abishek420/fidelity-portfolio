@@ -1,4 +1,5 @@
 "use client";
+import { normalizeRoute } from "@/lib/base-path";
 // Footer, after heronaiapp.com + reality-is.com: a short call to action, tidy link columns, and a full-width
 // outline "ABISHEK" that fills with orange dots wherever the cursor (or finger) passes, then fades back.
 import Link from "next/link";
@@ -70,7 +71,7 @@ function Wordmark() {
 }
 
 export function SiteFooter() {
-  const path = usePathname();
+  const path = normalizeRoute(usePathname());
   if (path.startsWith("/work/")) return null; // case pages end with the "next project" pull instead
   return (
     <footer className="sf" data-drain>

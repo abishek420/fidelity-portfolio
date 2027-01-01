@@ -1,3 +1,4 @@
+import { withBasePath } from "@/lib/base-path";
 import type { PreviewAsset, PreviewItem, Project } from "@/types/project";
 
 // Assign real /projects/... exports only when supplied. Null renders a labelled slot.
@@ -10,9 +11,9 @@ export const projects: readonly Project[] = [
     caseStudy: "complete", status: "published", action: "Explore transformation", href: "/work/hong-kong-website-revamp",
     summary: "A multi-page digital banking transformation across wealth, cards, offers and application journeys, supported by a reusable component system.", sections: [],
     visual: { kind: "screens", assets: [
-      asset("citi-hk-screen-01", "Homepage", "Citi Hong Kong homepage", "/projects/citi-hk/HK%20-%20Home%20page/HK%20-%20Home%20page%20Option%201%20-%20final.webp"),
-      asset("citi-hk-screen-02", "Citigold", "Citi Hong Kong Citigold experience", "/projects/citi-hk/HK%20-%20Citigold/HK%20-%20Citigold.webp"),
-      asset("citi-hk-screen-03", "Cards", "Citi Hong Kong cards overview", "/projects/citi-hk/HK%20-%20Cards%20Overview/HK%20-%20Cards%20Overview.webp")
+      asset("citi-hk-screen-01", "Homepage", "Citi Hong Kong homepage", withBasePath("/projects/citi-hk/HK%20-%20Home%20page/HK%20-%20Home%20page%20Option%201%20-%20final.webp")),
+      asset("citi-hk-screen-02", "Citigold", "Citi Hong Kong Citigold experience", withBasePath("/projects/citi-hk/HK%20-%20Citigold/HK%20-%20Citigold.webp")),
+      asset("citi-hk-screen-03", "Cards", "Citi Hong Kong cards overview", withBasePath("/projects/citi-hk/HK%20-%20Cards%20Overview/HK%20-%20Cards%20Overview.webp"))
     ] },
   },
   {
@@ -34,7 +35,7 @@ export const projects: readonly Project[] = [
           "qiib-homepage-thumbnail",
           "QIIB UX Audit",
           "QIIB Qatar UX audit and homepage redesign",
-          "/projects/QIIB%20homepage%20case%20study/assets/thumbnail.webp"
+          withBasePath("/projects/QIIB%20homepage%20case%20study/assets/thumbnail.webp")
         )
       ]
     },
@@ -58,7 +59,7 @@ export const projects: readonly Project[] = [
           "viewquest-fnl-thumbnail",
           "ViewQwest FNL",
           "ViewQwest FNL experience redesign",
-          "/projects/viewquest-fnl/Thumnail%20Banner.webp"
+          withBasePath("/projects/viewquest-fnl/Thumnail%20Banner.webp")
         )
       ]
     },
@@ -68,14 +69,14 @@ export const projects: readonly Project[] = [
     category: "Product Design", disciplines: "Enterprise SaaS · UX System",
     caseStudy: "complete", status: "published", action: "View case study", href: "/work/media-optimizer",
     summary: "Media Optimizer case study.", sections: [],
-    visual: { kind: "single", technical: true, assets: [asset("media-optimizer-home-preview", "Product UI imagery", "Media Optimizer product interface", "/projects/media-optimizer/home-preview.webp")] },
+    visual: { kind: "single", technical: true, assets: [asset("media-optimizer-home-preview", "Product UI imagery", "Media Optimizer product interface", withBasePath("/projects/media-optimizer/home-preview.webp"))] },
   },
   {
     number: "05", slug: "xerago-ai-website-revamp", title: "Xerago.ai",
     category: "Website Transformation", disciplines: "Component System · Product Experience",
     caseStudy: "complete", status: "published", action: "Explore transformation", href: "/work/xerago-ai-website-revamp",
     summary: "A connected website, product and component-system transformation for Xerago.ai.", sections: [],
-    visual: { kind: "comparison", assets: [asset("xerago-before-home", "Before", "Xerago.ai website before transformation", "/projects/xerago/before-home.webp"), asset("xerago-after-home", "After", "Xerago.ai website after transformation", "/home/xerago-after.mp4")] },
+    visual: { kind: "comparison", assets: [asset("xerago-before-home", "Before", "Xerago.ai website before transformation", withBasePath("/projects/xerago/before-home.webp")), asset("xerago-after-home", "After", "Xerago.ai website after transformation", withBasePath("/home/xerago-after.mp4"))] },
   },
 
 ];
@@ -86,28 +87,28 @@ export const creativeWork: readonly PreviewItem[] = [
     action: "Explore creative", href: "/creative#citi",
     visual: { kind: "editorial", assets: [
       {
-        ...asset("citi-creative-primary", "Citi ULTIMA EDM", "Citi ULTIMA festive gifting EDM", "/projects/citi-creative/Citi%20SG%20-%20EDM%20Warmest%20Greetings%20from%20Citi%20ULTIMA%20.webp"),
-        video: "/projects/citi-creative/EDM%20Video%20Citi%20SG%20-%20EDM%20Warmest%20Greetings%20from%20Citi%20ULTIMA%20.mp4"
+        ...asset("citi-creative-primary", "Citi ULTIMA EDM", "Citi ULTIMA festive gifting EDM", withBasePath("/projects/citi-creative/Citi%20SG%20-%20EDM%20Warmest%20Greetings%20from%20Citi%20ULTIMA%20.webp")),
+        video: withBasePath("/projects/citi-creative/EDM%20Video%20Citi%20SG%20-%20EDM%20Warmest%20Greetings%20from%20Citi%20ULTIMA%20.mp4")
       },
-      asset("citi-creative-detail", "Campaign", "Citi campaign creative", "/projects/citi-creative/campaign%20set%201.webp")
+      asset("citi-creative-detail", "Campaign", "Citi campaign creative", withBasePath("/projects/citi-creative/campaign%20set%201.webp"))
     ] },
   },
   {
     number: "02", slug: "viewquest", title: "ViewQuest", category: "10Gbps Broadband Campaign", disciplines: "Campaign Concept · Visual Direction",
     action: "Explore creative", href: "/creative#viewqwest",
     visual: { kind: "board", assets: [
-      asset("viewquest-creative-01", "Performance Maximiser", "ViewQwest Performance Maximiser creative", "/projects/viewquest/Performance%20Maximiser.webp"),
-      asset("viewquest-creative-02", "ToFU Campaign", "ViewQwest ToFU campaign creative", "/projects/viewquest/V1_%20(ToFU).webp"),
-      asset("viewquest-creative-03", "Retargeting", "ViewQwest retargeting campaign creative", "/projects/viewquest/Retargeting%20Banner%20(Middle%20of%20Funnel).webp")
+      asset("viewquest-creative-01", "Performance Maximiser", "ViewQwest Performance Maximiser creative", withBasePath("/projects/viewquest/Performance%20Maximiser.webp")),
+      asset("viewquest-creative-02", "ToFU Campaign", "ViewQwest ToFU campaign creative", withBasePath("/projects/viewquest/V1_%20(ToFU).webp")),
+      asset("viewquest-creative-03", "Retargeting", "ViewQwest retargeting campaign creative", withBasePath("/projects/viewquest/Retargeting%20Banner%20(Middle%20of%20Funnel).webp"))
     ] },
   },
   {
     number: "03", slug: "udb", title: "UDB", category: "Digital Banking Campaign", disciplines: "Concept Exploration · Visual Direction",
     action: "Explore creative", href: "/creative#udb",
     visual: { kind: "approaches", assets: [
-      asset("udb-billboard", "Billboard Campaign", "UDB digital banking billboard campaign", "/projects/udb/Bill%20Board%20campaign.webp"),
-      asset("udb-approach-01", "Approach 01", "UDB digital banking pole banner campaign", "/projects/udb/Approach%201.webp"),
-      asset("udb-approach-02", "Approach 02", "UDB digital banking pole banner campaign", "/projects/udb/Approach%202.webp")
+      asset("udb-billboard", "Billboard Campaign", "UDB digital banking billboard campaign", withBasePath("/projects/udb/Bill%20Board%20campaign.webp")),
+      asset("udb-approach-01", "Approach 01", "UDB digital banking pole banner campaign", withBasePath("/projects/udb/Approach%201.webp")),
+      asset("udb-approach-02", "Approach 02", "UDB digital banking pole banner campaign", withBasePath("/projects/udb/Approach%202.webp"))
     ] },
   },
 ];

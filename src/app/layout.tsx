@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name} — ${site.role}`, template: `%s — ${site.name}` },
   description: site.description,
   metadataBase: new URL(site.url),
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${site.url}/` },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   keywords: ["Senior Product Designer", "Product Designer India", "UX Designer Chennai", "Enterprise UX", "Fintech UX", "Banking UX", "Design Systems", "UX Strategy", "Information Architecture", "Figma"],
   authors: [{ name: site.name, url: site.url }],

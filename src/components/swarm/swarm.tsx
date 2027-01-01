@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import { useEffect, useRef, useState } from "react";
 import { ctaFor } from "@/content/cases";
 import { phoneSrc } from "@/lib/phone-src";
@@ -24,14 +25,14 @@ import { motionOn } from "@/lib/prefs";
 gsap.registerPlugin(ScrollTrigger);
 
 const clients = [
-  { name: "Citi", logo: "/hero/clients/Citi.webp" },
-  { name: "ViewQwest", logo: "/hero/clients/Viewquest.webp" },
-  { name: "Xerago", logo: "/hero/clients/Xerago.webp" },
-  { name: "QIIB", logo: "/hero/clients/QIIB.webp", tall: true },
-  { name: "Lyca", logo: "/hero/clients/Lyca.webp" },
-  { name: "Ujjivan Small Finance Bank", logo: "/hero/clients/Ujjivan.webp" },
-  { name: "Lakmē Academy", logo: "/hero/clients/Lakme.webp" },
-  { name: "Velammal Bodhi Campus", logo: "/hero/clients/Velammal.webp", tall: true },
+  { name: "Citi", logo: withBasePath("/hero/clients/Citi.webp") },
+  { name: "ViewQwest", logo: withBasePath("/hero/clients/Viewquest.webp") },
+  { name: "Xerago", logo: withBasePath("/hero/clients/Xerago.webp") },
+  { name: "QIIB", logo: withBasePath("/hero/clients/QIIB.webp"), tall: true },
+  { name: "Lyca", logo: withBasePath("/hero/clients/Lyca.webp") },
+  { name: "Ujjivan Small Finance Bank", logo: withBasePath("/hero/clients/Ujjivan.webp") },
+  { name: "Lakmē Academy", logo: withBasePath("/hero/clients/Lakme.webp") },
+  { name: "Velammal Bodhi Campus", logo: withBasePath("/hero/clients/Velammal.webp"), tall: true },
 ];
 import { AboutIntro } from "@/components/swarm/about-intro";
 import { STOPS, END, SWIRL, SCENE, WORK_SCENE, WORK_OF } from "@/components/swarm/stops";
@@ -237,7 +238,7 @@ export function Swarm() {
       });
     } else if (scene === SCENE.intro) {
       const fig = sc.querySelector(".ab-fig")!, r = rectOf(fig);
-      loadImage("/home/abishek-portrait.webp").then((im) => {
+      loadImage(withBasePath("/home/abishek-portrait.webp")).then((im) => {
         f.to(f.sample(im, im.naturalWidth, im.naturalHeight, r, { density: 1.6, size: 2.4, avoid: avoid() }), 1.2);
         at(1150, () => setRendered(scene));
         at(1800, release);
@@ -390,7 +391,7 @@ export function Swarm() {
             <h2 id={`sw-w${p.n}`} className="sw-title">{p.title}</h2>
             <p className="mono accent-ink">{p.kind.toUpperCase()}</p>
             <ul className="kw">{p.chips.map((c) => <li key={c} className="mono">{c}</li>)}</ul>
-            <a className="btn lg lg-accent" href={p.href}>{ctaFor(p.href)}</a>
+            <a className="btn lg lg-accent" href={withBasePath(p.href)}>{ctaFor(p.href)}</a>
           </div>
           <figure className="sw-stage" data-liquid data-tall={p.tall ? "true" : "false"}>
             <img fetchPriority="low" decoding="async" data-src={p.image} alt={`${p.title}: ${p.kind}`} loading={i === 0 ? "eager" : "lazy"} />

@@ -1,4 +1,5 @@
 "use client";
+import { normalizeRoute, BASE_PATH } from "@/lib/base-path";
 // Moving between pages: an ink curtain rises with your A drawing itself and the destination's name,
 // the next page loads underneath, then the curtain lifts away. Landing on a page plays the lift on its own.
 import { useEffect, useRef, useState } from "react";
@@ -10,7 +11,7 @@ const nameOf = (p: string) => NAMES[p] ?? (p.startsWith("/work/") ? "Case study"
 
 export function PageTransition() {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = normalizeRoute(usePathname());
   const [phase, setPhase] = useState<"idle" | "in" | "out">("idle");
   const [label, setLabel] = useState("");
   const target = useRef<string | null>(null);
@@ -23,12 +24,13 @@ export function PageTransition() {
       const a = (e.target as Element).closest?.("a") as HTMLAnchorElement | null;
       if (!a || a.target || a.hasAttribute("download") || a.dataset.noTx !== undefined) return;
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || /\.(pdf|png|jpe?g|webp|mp4)$/i.test(url.pathname)) return;
+      if (url.origin !== location.origin || /\.(pdf|png|jpe?g|webp|mp4|html)$/i.test(url.pathname)) return;
+      if (BASE_PATH && url.pathname !== BASE_PATH && !url.pathname.startsWith(BASE_PATH + "/")) return;
       if (url.pathname === location.pathname) return;          // same page: hashes and scroll links behave normally
       if (document.documentElement.dataset.motion === "off") return;
       e.preventDefault(); e.stopPropagation();          // run before Next's own link handler
-      target.current = url.pathname + url.search + url.hash;
-      setLabel(nameOf(url.pathname));
+      target.current = normalizeRoute(url.pathname) + url.search + url.hash;
+      setLabel(nameOf(normalizeRoute(url.pathname)));
       setPhase("in");
       window.setTimeout(() => router.push(target.current!), 720);
     };

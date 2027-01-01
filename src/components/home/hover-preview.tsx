@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import { useRef, useState } from "react";
 
 type Item = { title: string; line: string; tag: string; image: string; href: string };
@@ -17,7 +18,7 @@ export function HoverPreview({ items }: { items: Item[] }) {
       <ul className="hp-rows">
         {items.map((it, i) => (
           <li key={it.title} onPointerEnter={() => setOn(i)}>
-            <a href={it.href} className="hp-row" data-fx="rise">
+            <a href={withBasePath(it.href)} className="hp-row" data-fx="rise">
               <span className="hp-title">{it.title}</span>
               <span className="hp-line">{it.line}</span>
               <span className="mono muted">{it.tag.toUpperCase()}</span>

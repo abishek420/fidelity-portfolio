@@ -1,4 +1,5 @@
 "use client";
+import { normalizeRoute } from "@/lib/base-path";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
@@ -8,7 +9,7 @@ const steps = ["grid.12col", "type.scale", "tokens", "motion.verbs", "case_studi
 export function Boot() {
   const [n, setN] = useState(0);
   const done = useRef(false);
-  const path = usePathname();
+  const path = normalizeRoute(usePathname());
   const own = !(path.startsWith("/v1") || path.startsWith("/reel")); // only the old prototypes use this boot; the site has its own loader and page curtain
 
   useEffect(() => {

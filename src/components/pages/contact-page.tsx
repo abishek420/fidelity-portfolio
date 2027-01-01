@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath, BASE_PATH } from "@/lib/base-path";
 // Contact: a huge "Let's talk", your A drawn by the dot field, a glass form that sends through Netlify Forms,
 // and every direct route (email, LinkedIn, Behance, resume) with live local time.
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -26,6 +27,12 @@ export function ContactPage() {
     e.preventDefault();
     const form = e.currentTarget, data = new FormData(form);
     if (data.get("bot-field")) return;
+    if (BASE_PATH) {
+      const subject = String(data.get("topic") || "Portfolio enquiry");
+      const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nCompany: ${data.get("company") || "Not provided"}\n\n${data.get("message")}`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
     setState("sending");
     try {
       const res = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data as unknown as Record<string, string>).toString() });
@@ -65,7 +72,7 @@ export function ContactPage() {
               <label className="ct2-field"><span className="mono">Email</span><input name="email" type="email" required autoComplete="email" /></label>
               <label className="ct2-field"><span className="mono">Company (optional)</span><input name="company" autoComplete="organization" /></label>
               <label className="ct2-field ct2-msg"><span className="mono">Message</span><textarea name="message" rows={4} required /></label>
-              <button type="submit" className="btn lg lg-accent ct2-send" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send message →"}</button>
+              <button type="submit" className="btn lg lg-accent ct2-send" disabled={state === "sending"}>{state === "sending" ? "Sending…" : BASE_PATH ? "Open email draft →" : "Send message →"}</button>
               {state === "error" ? <p className="ct2-err" role="alert">That didn’t go through. Email me directly at {site.email}.</p> : null}
             </form>
           )}
@@ -80,7 +87,7 @@ export function ContactPage() {
             <li><a href={`mailto:${site.email}`}>Email <span>↗</span></a></li>
             <li><a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a></li>
             <li><a href={site.behance} target="_blank" rel="noreferrer">Behance <span>↗</span></a></li>
-            <li><a href="/resume.pdf" target="_blank" rel="noreferrer">Resume <span>↓</span></a></li>
+            <li><a href={withBasePath("/resume.pdf")} target="_blank" rel="noreferrer">Resume <span>↓</span></a></li>
           </ul>
           <ul className="kw"><li className="mono">Senior Product Designer</li><li className="mono">Chennai · India</li><li className="mono">Remote-friendly</li></ul>
         </aside>

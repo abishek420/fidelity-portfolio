@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import Link from "next/link";
 // Recognition arena (after psychoactive + griflan): smoky charcoal space, a crosshair HUD with
 // Singapore's coordinates, a curved grid floor, and the Citi SMRT game screens on a tilted ring
@@ -80,7 +81,7 @@ export function RecArena({ scene, rendered, isStatic, index }: { scene: number; 
         <Link href="/creative#smrt" className="btn lg">Read the story →</Link>
       </aside>
 
-      <a className="arena-ticker lg" href={recognition.href} target="_blank" rel="noreferrer" aria-label="MARKies Awards Singapore 2026 finalists">
+      <a className="arena-ticker lg" href={withBasePath(recognition.href)} target="_blank" rel="noreferrer" aria-label="MARKies Awards Singapore 2026 finalists">
         <span className="mono" style={{ "--d": "28s" } as CSSProperties}>
           {Array.from({ length: 3 }, (_, k) => <b key={k}>★ FINALIST — MARKIES AWARDS SINGAPORE 2026 — MOST CREATIVE — GAMIFICATION CAMPAIGN — CITI SMRT CARD — VISUAL DESIGN · PROTOTYPING&nbsp;&nbsp;</b>)}
         </span>

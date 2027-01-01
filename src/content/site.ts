@@ -1,6 +1,6 @@
 export const site = {
   name: "Abishek",
-  url: "https://abeeshek.netlify.app", // the live address; change here if a custom domain is added
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://abeeshek.netlify.app", // the live address; change here if a custom domain is added
   role: "Senior Product Designer",
   description: "Abishek is a Senior Product Designer in Chennai, India, designing enterprise UX, fintech and banking products and design systems for Citi, QIIB, ViewQwest and Xerago. Open to remote and relocation.",
   hero: ["Product design.", "Human perspective."],

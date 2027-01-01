@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -81,7 +82,7 @@ export function Reel() {
         <Hero />
       </div>
       {active ? (
-        <a className="reel-target" href={active.href} aria-label={`Open the ${active.title} case study`}
+        <a className="reel-target" href={withBasePath(active.href)} aria-label={`Open the ${active.title} case study`}
           style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}>
           <span className="reel-br"><i /><i /><i /><i /></span>
           <span className="mono reel-frame-label">{active.frame}</span>
@@ -94,8 +95,8 @@ export function Reel() {
         <h2 id="reel-end-title" className="close-title">Let’s build the next system.</h2>
         <div className="close-actions">
           <a className="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
-          <a className="btn" href="/resume.pdf">Resume ↓</a>
-          <a className="btn" href="/v1#archive">Archive</a>
+          <a className="btn" href={withBasePath("/resume.pdf")}>Resume ↓</a>
+          <a className="btn" href={withBasePath("/v1#archive")}>Archive</a>
           <a className="btn" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
         </div>
       </section>

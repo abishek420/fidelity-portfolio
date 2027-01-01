@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import { useEffect, useRef, useState } from "react";
 import { uaImages, uaStages } from "@/content/home";
 import { motionOn } from "@/lib/prefs";
@@ -46,7 +47,7 @@ export function UniversalAsset() {
             <i style={{ transform: `scaleX(${p})` }} aria-hidden="true" />
           </button>
           <button type="button" className="mono ua-skip" onClick={() => setP(1)}>SKIP TO LIVE</button>
-          <a className="link" href="/work/universal-asset">Read the case study →</a>
+          <a className="link" href={withBasePath("/work/universal-asset")}>Read the case study →</a>
         </div>
       </div>
       <div className="ua-stage" data-stage={uaStages[cur].key}>

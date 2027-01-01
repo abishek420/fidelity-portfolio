@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Work, after psychoactive.co.nz/work: a sticky column with the headline, filters and a numbered index that
 // follows your scroll; on the right, large staggered cards — one unique image or film per project.
 // Product work and creative campaigns live together; the archive keeps its pixelating cursor preview.
@@ -13,15 +14,15 @@ import { Pic } from "@/components/pic";
 const FILTERS = ["All", "Case study", "Redesign", "Creative", "Banking", "Enterprise"] as const;
 type Item = { id: string; a: number; kind?: string; href: string; title: string; sub: string; tags: string[]; chips: string[]; img: string; pos?: string; video?: string };
 const ITEMS: Item[] = [
-  { id: "citi-hk", a: 1.6, href: "/work/hong-kong-website-revamp", title: "Citi Hong Kong", sub: "Digital banking revamp · Citi", tags: ["Redesign", "Banking", "Enterprise"], chips: ["53 components", "Enterprise banking UX", "Dev-ready handoff"], img: "/hero/shots/citi.webp" },
-  { id: "ua", a: 1.78, href: "/work/universal-asset", title: "Universal Asset", sub: "Figma plugin · designed + built", tags: ["Case study", "Product"], chips: ["15 stock sources", "Licence on the layer"], img: "/hero/shots/ua.webp" },
-  { id: "mo", a: 1.6, href: "/work/media-optimizer", title: "Media Optimizer", sub: "Enterprise migration · sole UX", tags: ["Case study", "Enterprise", "Product"], chips: ["77 → 5 rules", "9-step flow", "Safe rollback"], img: "/home/mo.webp" },
-  { id: "qiib", a: 1.6, href: "/work/qiib-digital-banking", title: "QIIB Digital Banking", sub: "UX audit + redesign · Qatar", tags: ["Case study", "Banking"], chips: ["Card discovery", "Arabic RTL"], img: "/home/qiib-after.webp" },
-  { id: "citi-cr", a: 1, href: "/creative#citi", title: "Citi ULTIMA campaigns", sub: "EDM · motion · campaign creative", tags: ["Creative", "Banking"], chips: ["Four moments of value", "Motion EDM"], img: "/home/campaign-2.webp", pos: "center 30%" },
-  { id: "vq-fnl", a: 1.6, href: "/work/viewquest-fnl", title: "ViewQwest Fibernet Lite", sub: "B2B conversion strategy · Singapore", tags: ["Case study", "Web"], chips: ["SME funnel audit", "5-field lead form"], img: "/home/vq-fnl.webp" },
-  { id: "vq-cr", a: 1, href: "/creative#viewqwest", title: "ViewQwest F1 campaign", sub: "Social · retargeting funnel", tags: ["Creative"], chips: ["3 moments of intent", "3Gbps offer"], img: "/home/vq-tofu.webp" },
-  { id: "xerago", a: 1.6, href: "/work/xerago-ai-website-revamp", title: "Xerago.ai", sub: "Website revamp · UX strategy + IA", tags: ["Redesign", "Web"], chips: ["AI messaging", "Responsive revamp"], img: "/home/xerago-before.webp", video: "/home/xerago-after.mp4" },
-  { id: "udb-cr", a: 2.92, href: "/creative#udb", title: "Union Digital Bank", sub: "Billboard · pole banners · OOH", tags: ["Creative", "Banking"], chips: ["Savings · QR · convenience"], img: "/home/udb-approach.webp" },
+  { id: "citi-hk", a: 1.6, href: "/work/hong-kong-website-revamp", title: "Citi Hong Kong", sub: "Digital banking revamp · Citi", tags: ["Redesign", "Banking", "Enterprise"], chips: ["53 components", "Enterprise banking UX", "Dev-ready handoff"], img: withBasePath("/hero/shots/citi.webp") },
+  { id: "ua", a: 1.78, href: "/work/universal-asset", title: "Universal Asset", sub: "Figma plugin · designed + built", tags: ["Case study", "Product"], chips: ["15 stock sources", "Licence on the layer"], img: withBasePath("/hero/shots/ua.webp") },
+  { id: "mo", a: 1.6, href: "/work/media-optimizer", title: "Media Optimizer", sub: "Enterprise migration · sole UX", tags: ["Case study", "Enterprise", "Product"], chips: ["77 → 5 rules", "9-step flow", "Safe rollback"], img: withBasePath("/home/mo.webp") },
+  { id: "qiib", a: 1.6, href: "/work/qiib-digital-banking", title: "QIIB Digital Banking", sub: "UX audit + redesign · Qatar", tags: ["Case study", "Banking"], chips: ["Card discovery", "Arabic RTL"], img: withBasePath("/home/qiib-after.webp") },
+  { id: "citi-cr", a: 1, href: "/creative#citi", title: "Citi ULTIMA campaigns", sub: "EDM · motion · campaign creative", tags: ["Creative", "Banking"], chips: ["Four moments of value", "Motion EDM"], img: withBasePath("/home/campaign-2.webp"), pos: "center 30%" },
+  { id: "vq-fnl", a: 1.6, href: "/work/viewquest-fnl", title: "ViewQwest Fibernet Lite", sub: "B2B conversion strategy · Singapore", tags: ["Case study", "Web"], chips: ["SME funnel audit", "5-field lead form"], img: withBasePath("/home/vq-fnl.webp") },
+  { id: "vq-cr", a: 1, href: "/creative#viewqwest", title: "ViewQwest F1 campaign", sub: "Social · retargeting funnel", tags: ["Creative"], chips: ["3 moments of intent", "3Gbps offer"], img: withBasePath("/home/vq-tofu.webp") },
+  { id: "xerago", a: 1.6, href: "/work/xerago-ai-website-revamp", title: "Xerago.ai", sub: "Website revamp · UX strategy + IA", tags: ["Redesign", "Web"], chips: ["AI messaging", "Responsive revamp"], img: withBasePath("/home/xerago-before.webp"), video: withBasePath("/home/xerago-after.mp4") },
+  { id: "udb-cr", a: 2.92, href: "/creative#udb", title: "Union Digital Bank", sub: "Billboard · pole banners · OOH", tags: ["Creative", "Banking"], chips: ["Savings · QR · convenience"], img: withBasePath("/home/udb-approach.webp") },
 ];
 
 const goTo = (y: number) => { const l = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis; if (l) l.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: "smooth" }); };
@@ -139,12 +140,12 @@ function ArchiveList() {
       <div className="wk-arch-head">
         <p className="mono">ARCHIVE · EARLIER WORK</p>
         <h2 id="wk-arch-h" data-fx="lines">Archive</h2>
-        <a className="btn lg" href={archiveHref} target="_blank" rel="noreferrer">Behance ↗</a>
+        <a className="btn lg" href={withBasePath(archiveHref)} target="_blank" rel="noreferrer">Behance ↗</a>
       </div>
       <ol className="wk-arch-list">
         {archive.map((a, i) => (
           <li key={a.number} data-on={on === i}>
-            <a href={a.href} target="_blank" rel="noreferrer" onMouseEnter={(e) => { if (on < 0) { pos.current.cx = e.clientX; pos.current.cy = e.clientY; } setOn(i); }}>
+            <a href={withBasePath(a.href)} target="_blank" rel="noreferrer" onMouseEnter={(e) => { if (on < 0) { pos.current.cx = e.clientX; pos.current.cy = e.clientY; } setOn(i); }}>
               <span className="mono">{a.number}</span><span className="wk-arch-t">{a.title}</span><span className="mono">{a.category}</span><span aria-hidden="true">↗</span>
             </a>
           </li>

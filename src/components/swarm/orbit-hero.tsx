@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Hero: your name, huge, with your work orbiting it in 3D: screens pass in front and behind,
 // soften out of focus and speed up as you scroll. Drag to spin it.
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
@@ -10,12 +11,12 @@ import { VaporType } from "../pages/vapor-type";
 // only the major projects, all as flat landscape thumbnails at their real ratios
 // (the spiral of screens was replaced by the card fan under the button; kept for reference)
 export const SHOTS = [
-  ["/home/mo.webp", "Media Optimizer", 1600 / 999],
-  ["/home/qiib-thumb.webp", "QIIB", 1.6],
-  ["/hero/shots/citi.webp", "Citi HK", 900 / 563],
-  ["/home/udb-approach.webp", "Union Digital Bank", 1600 / 547],
-  ["/hero/shots/ua.webp", "Universal Asset", 900 / 506],
-  ["/home/vq-fnl.webp", "ViewQwest Fibernet Lite", 1800 / 1124],
+  [withBasePath("/home/mo.webp"), "Media Optimizer", 1600 / 999],
+  [withBasePath("/home/qiib-thumb.webp"), "QIIB", 1.6],
+  [withBasePath("/hero/shots/citi.webp"), "Citi HK", 900 / 563],
+  [withBasePath("/home/udb-approach.webp"), "Union Digital Bank", 1600 / 547],
+  [withBasePath("/hero/shots/ua.webp"), "Universal Asset", 900 / 506],
+  [withBasePath("/home/vq-fnl.webp"), "ViewQwest Fibernet Lite", 1800 / 1124],
 ] as const;
 
 // the homepage scroll engine asks the hero first: one scroll brings the cards out of the galaxy (or back in)

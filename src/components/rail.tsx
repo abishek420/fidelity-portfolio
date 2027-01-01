@@ -1,14 +1,15 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { getPref, setPref } from "@/lib/prefs";
 
 const clients = [
-  { name: "Citi", logo: "/hero/clients/Citi.webp" },
+  { name: "Citi", logo: withBasePath("/hero/clients/Citi.webp") },
   { name: "QIIB", logo: null },
-  { name: "ViewQwest", logo: "/hero/clients/Viewquest.webp" },
-  { name: "Xerago", logo: "/hero/clients/Xerago.webp" },
-  { name: "Lyca", logo: "/hero/clients/Lyca.webp" },
+  { name: "ViewQwest", logo: withBasePath("/hero/clients/Viewquest.webp") },
+  { name: "Xerago", logo: withBasePath("/hero/clients/Xerago.webp") },
+  { name: "Lyca", logo: withBasePath("/hero/clients/Lyca.webp") },
 ];
 
 const nav = [
@@ -35,7 +36,7 @@ export function Rail() {
   return (
     <aside className="rail" data-open={open}>
       <div className="rail-top">
-        <a href="/" className="mono rail-mark">ABISHEK <span className="muted">©26</span></a>
+        <a href={withBasePath("/")} className="mono rail-mark">ABISHEK <span className="muted">©26</span></a>
         <button type="button" className="mono rail-menu" aria-expanded={open} aria-controls="rail-body" onClick={() => setOpen(!open)}>{open ? "CLOSE" : "MENU"}</button>
       </div>
       <div className="rail-body" id="rail-body">
@@ -53,11 +54,11 @@ export function Rail() {
         </div>
         <nav aria-label="Main" className="rail-nav">
           {nav.map((n, i) => (
-            <a key={n.href} href={n.href} className="mono" onClick={() => setOpen(false)}><span className="muted">0{i + 1}</span> {n.label.toUpperCase()}</a>
+            <a key={n.href} href={withBasePath(n.href)} className="mono" onClick={() => setOpen(false)}><span className="muted">0{i + 1}</span> {n.label.toUpperCase()}</a>
           ))}
         </nav>
         <div className="rail-actions">
-          <a className="btn btn-solid" href="/resume.pdf">Resume ↓</a>
+          <a className="btn btn-solid" href={withBasePath("/resume.pdf")}>Resume ↓</a>
           <a className="btn" href={`mailto:${site.email}`}>Let’s talk</a>
         </div>
         <div className="rail-prefs">

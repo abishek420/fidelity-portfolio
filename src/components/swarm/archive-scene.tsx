@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Archive: earlier work as big type rows. Hover fills the row from the left in the accent,
 // and a preview card follows the cursor; its picture renders from coarse pixels to sharp (lo-fi → hi-fi).
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
@@ -69,12 +70,12 @@ export function ArchiveScene({ scene, rendered, isStatic, index }: P) {
       <header className="arch-head" data-keep>
         <p className="mono label">08 · ARCHIVE · {String(archive.length).padStart(2, "0")} PROJECTS</p>
         <h2 id="sw-arch-h" className="arch-h">Archive</h2>
-        <a className="btn lg arch-all" href={archiveHref} target="_blank" rel="noreferrer">Behance ↗</a>
+        <a className="btn lg arch-all" href={withBasePath(archiveHref)} target="_blank" rel="noreferrer">Behance ↗</a>
       </header>
       <ol className="arch-list" data-keep>
         {archive.map((a, i) => (
           <li key={a.number} style={{ "--i": i } as CSSProperties} data-on={on === i} data-dir={on === i ? dir : undefined}>
-            <a href={a.href} target="_blank" rel="noreferrer" onMouseEnter={enter(i)} onMouseLeave={leave} onFocus={() => setOn(i)} onBlur={() => setOn(-1)}>
+            <a href={withBasePath(a.href)} target="_blank" rel="noreferrer" onMouseEnter={enter(i)} onMouseLeave={leave} onFocus={() => setOn(i)} onBlur={() => setOn(-1)}>
               <span className="arch-fill" aria-hidden="true" />
               <span className="mono arch-n">{a.number}</span>
               <span className="arch-title">{a.title}</span>

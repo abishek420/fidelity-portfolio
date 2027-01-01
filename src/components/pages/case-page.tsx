@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // One template for every case study: a title that breaks in, the problem in one line, the key facts, one big
 // number, then the work — page previews you open and scroll yourself, slides, live embeds — and the next case.
 import type React from "react";
@@ -130,7 +131,7 @@ function BlockView({ b, open }: { b: Block; open: (p: Page) => void }) {
   if (b.k === "embed") return (
     <section className="cs-block"><Head b={b} />
       <div className={`cs-embed${b.tall ? " tall" : ""}${b.src.startsWith("http") ? " ext" : ""}`} data-rv><iframe src={b.src} title={b.h} loading="lazy" allowFullScreen /></div>
-      {b.src.startsWith("http") && b.open ? <a className="cs-poster" href={b.open} target="_blank" rel="noreferrer"><img src={b.poster || "/home/mo.webp"} alt="" /><span className="btn lg lg-accent">Open the case study ↗</span><span className="mono">Best viewed full screen · {b.count || "interactive"}</span></a> : null}
+      {b.src.startsWith("http") && b.open ? <a className="cs-poster" href={b.open} target="_blank" rel="noreferrer"><img src={b.poster || withBasePath("/home/mo.webp")} alt="" /><span className="btn lg lg-accent">Open the case study ↗</span><span className="mono">Best viewed full screen · {b.count || "interactive"}</span></a> : null}
       {b.open ? <a className="btn lg lg-accent cs-open" href={b.open} target="_blank" rel="noreferrer">Open full screen ↗</a> : null}
     </section>);
   if (b.k === "compare") return (

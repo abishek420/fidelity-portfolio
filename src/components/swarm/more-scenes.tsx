@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import Link from "next/link";
 import { ctaFor } from "@/content/cases";
 import { LazyVideo } from "@/components/lazy-video";
@@ -35,7 +36,7 @@ export function BeforeAfter(p: S & { k: number; n: number }) {
         <p className="mono label">05 · BEFORE → AFTER{p.n > 1 ? ` · ${String(p.k + 1).padStart(2, "0")} / ${String(p.n).padStart(2, "0")}` : ""}</p>
         <h2 id={`ba-h-${c.key}`} className="ba-h">{c.title}</h2>
         <ul className="kw">{c.kws.map((k) => <li key={k} className="mono">{k}</li>)}</ul>
-        <a className="btn lg lg-accent" href={c.href}>{ctaFor(c.href)}</a>
+        <a className="btn lg lg-accent" href={withBasePath(c.href)}>{ctaFor(c.href)}</a>
       </div>
       <div ref={frame} className="ba-frame" data-keep onPointerMove={move} onPointerDown={move} style={{ "--x": 0.5 } as CSSProperties}>
         <div className="ba-after">
@@ -102,7 +103,7 @@ export function Recognition(p: S) {
     <section className="sw-scene rec" {...at(p)} aria-labelledby="rec-h">
       <div className="rec-text" data-keep>
         <p className="mono label">07 · RECOGNITION</p>
-        <a className="rec-badge glass" href={recognition.href} target="_blank" rel="noreferrer">
+        <a className="rec-badge glass" href={withBasePath(recognition.href)} target="_blank" rel="noreferrer">
           <span className="mono">{recognition.status.toUpperCase()} · 2026</span>
           <b>{recognition.award}</b>
         </a>

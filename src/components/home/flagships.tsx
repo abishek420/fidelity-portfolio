@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -69,9 +70,9 @@ export function Flagships() {
                 <p className="mono accent-ink">{f.kind.toUpperCase()}</p>
                 <p className="fl-line">{f.line}</p>
                 <ul className="chips">{f.chips.map((c) => <li key={c} className="mono">{c}</li>)}</ul>
-                <a className="link" href={f.href}>View case study →</a>
+                <a className="link" href={withBasePath(f.href)}>View case study →</a>
               </div>
-              <a href={f.href} className="fl-media" aria-label={`Open ${f.title} case study`}>
+              <a href={withBasePath(f.href)} className="fl-media" aria-label={`Open ${f.title} case study`}>
                 <Frame src={f.image} alt={`${f.title}: ${f.kind}`} label={f.frame} ratio="16 / 10" fx={false} />
               </a>
             </article>

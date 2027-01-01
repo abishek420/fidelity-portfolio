@@ -1,5 +1,6 @@
+import { withBasePath } from "@/lib/base-path";
 // Universal Asset spotlight — copy is kept word for word from the live site's section.
-export const UA = "/universal-asset";
+export const UA = withBasePath("/universal-asset");
 export const uaTiles = Array.from({ length: 16 }, (_, i) => `${UA}/intro-sm/flow-${String(i + 1).padStart(2, "0")}.webp`);
 export const uaChapters = [
   { key: "discover", n: "01", label: "Discover", title: ["One search. ", "Every source."], shots: [["01-search", "Photos · 4 platforms"], ["12-videos", "Videos from the same search"]] },
@@ -16,4 +17,4 @@ export const uaPains = [
 ] as const;
 export const uaRivals = [["Unsplash", "Free · one library"], ["Pexels", "Free · one library"], ["Magnific", "Credits · licence PDF elsewhere"], ["Bridgeman", "Previews · one archive"]] as const;
 export const uaCaseStudy = "/work/universal-asset";
-export const uaDemo = "/universal-asset/demo";
+export const uaDemo = withBasePath("/universal-asset/demo/index.html");

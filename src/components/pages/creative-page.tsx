@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Creative: four campaigns, one clean screen each, stacking like moisez.com. Each screen: name + one line,
 // one panel of the work (every image shown once), labelled key points and one proof line. EDMs open in a viewer.
 import type React from "react";
@@ -9,11 +10,11 @@ import { CreativeHero } from "./creative-hero";
 import { useHashLanding } from "./fx";
 import { Pic } from "@/components/pic";
 
-const VIDEO = "/projects/citi-creative/EDM%20Video%20Citi%20SG%20-%20EDM%20Warmest%20Greetings%20from%20Citi%20ULTIMA%20.mp4";
+const VIDEO = withBasePath("/projects/citi-creative/EDM%20Video%20Citi%20SG%20-%20EDM%20Warmest%20Greetings%20from%20Citi%20ULTIMA%20.mp4");
 type Tile = { src: string; a: number; edm?: string; video?: boolean; label?: string };
 type Card = { id: string; n: string; client: string; line: string; tiles: Tile[]; keys: [string, string][]; proof?: string; look?: string; steps: string[] };
 const k = (i: number) => ({ "--k": i }) as React.CSSProperties;
-const P = (n: string) => `/home/${n}.webp`;
+const P = (n: string) => withBasePath(`/home/${n}.webp`);
 const CH: Card[] = [
   { id: "smrt", n: "01", client: "Citi × SMRT · Rush Hour Run", line: "Gamified acquisition campaign for the Citi SMRT Credit Card.", look: "phones",
     tiles: ["smrt-animate-start", "smrt-instructions", "smrt-animate-start-1", "smrt-map-fullscreen-girlbike"].map((n) => ({ src: P(n), a: 0.46 })),

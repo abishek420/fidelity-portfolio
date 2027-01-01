@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath, normalizeRoute } from "@/lib/base-path";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
@@ -13,15 +14,15 @@ import { setSound, soundOn, tick } from "@/lib/sfx";
 // The IA menu drops down from the header: a preview card on the left that follows the hovered page,
 // big page names with dotted leaders on the right that decode on hover, and a "Let's talk" pill.
 const LINKS: { l: string; href: string; img: string; note: string }[] = [
-  { l: "Home", href: "/", img: "/hero/shots/ua.webp", note: "Selected work, in motion" },
-  { l: "Work", href: "/work", img: "/home/mo.webp", note: "Enterprise · fintech · product" },
-  { l: "Creative", href: "/creative", img: "/home/campaign-1.webp", note: "Citi · ViewQwest · UDB" },
-  { l: "About", href: "/about", img: "/hero/abishek-back-pose.webp", note: "4.5+ years · Chennai" },
-  { l: "Contact", href: "/contact", img: "/home/vq-fnl.webp", note: "Open to senior roles" },
+  { l: "Home", href: "/", img: withBasePath("/hero/shots/ua.webp"), note: "Selected work, in motion" },
+  { l: "Work", href: "/work", img: withBasePath("/home/mo.webp"), note: "Enterprise · fintech · product" },
+  { l: "Creative", href: "/creative", img: withBasePath("/home/campaign-1.webp"), note: "Citi · ViewQwest · UDB" },
+  { l: "About", href: "/about", img: withBasePath("/hero/abishek-back-pose.webp"), note: "4.5+ years · Chennai" },
+  { l: "Contact", href: "/contact", img: withBasePath("/home/vq-fnl.webp"), note: "Open to senior roles" },
 ];
 
 export function SwarmHeader() {
-  const path = usePathname();
+  const path = normalizeRoute(usePathname());
   const [theme, setTheme] = useState("paper");
   const [rec, setRec] = useState("off");
   const [snd, setSnd] = useState(false);
@@ -72,7 +73,7 @@ export function SwarmHeader() {
         <button type="button" onClick={sound} aria-pressed={snd} title="Interface sound">{snd ? "SOUND ON" : "SOUND OFF"}</button>
         <button type="button" onClick={flip}>{theme === "paper" ? "CHARCOAL ◐" : "PAPER ◑"}</button>
         <button type="button" onClick={recruiter} aria-pressed={rec === "on"}>RECRUITER MODE</button>
-        <a className="sw-resume lg lg-accent" href="/resume.pdf" target="_blank" rel="noreferrer">RESUME ↓</a>
+        <a className="sw-resume lg lg-accent" href={withBasePath("/resume.pdf")} target="_blank" rel="noreferrer">RESUME ↓</a>
       </nav>
       <button type="button" className="sw-burger lg" aria-expanded={open && !closing} aria-controls="sw-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={toggle}>
         <i /><i />
@@ -103,7 +104,7 @@ export function SwarmHeader() {
               <button type="button" className="lg" onClick={sound} aria-pressed={snd}>Sound {snd ? "on" : "off"}</button>
               <button type="button" className="lg" onClick={flip}>{theme === "paper" ? "Charcoal ◐" : "Paper ◑"}</button>
               <button type="button" className="lg" onClick={() => { recruiter(); close(); }} aria-pressed={rec === "on"}>Recruiter mode {rec === "on" ? "on" : "off"}</button>
-              <a className="btn lg lg-accent" href="/resume.pdf" target="_blank" rel="noreferrer">Resume ↓</a>
+              <a className="btn lg lg-accent" href={withBasePath("/resume.pdf")} target="_blank" rel="noreferrer">Resume ↓</a>
               <a className="btn lg" href={`mailto:${site.email}`}>Email</a>
               <a className="btn lg" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
             </div>

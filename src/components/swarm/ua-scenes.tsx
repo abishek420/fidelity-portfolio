@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import type React from "react";
 import { ctaFor } from "@/content/cases";
 import type { CSSProperties, ReactNode } from "react";
@@ -151,8 +152,8 @@ export function UAScenes({ scene, rendered, isStatic, base, shot, badge, onChapt
         </ol>
         <p className="uao-stamp mono">SHIPPED · 420 × 640 PANEL · DESIGNED + BUILT</p>
         <div className="uas-ctas">
-          <a className="btn lg lg-accent" href={uaCaseStudy}>{ctaFor(uaCaseStudy, "↗")}</a>
-          <a className="btn lg" href={uaDemo}>Try it live ↗</a>
+          <a className="btn lg lg-accent" href={withBasePath(uaCaseStudy)}>{ctaFor(uaCaseStudy, "↗")}</a>
+          <a className="btn lg" href={withBasePath(uaDemo)}>Try it live ↗</a>
         </div>
       </section>
     </>

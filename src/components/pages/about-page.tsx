@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import Link from "next/link";
 // About, after psychoactive.co.nz/about: a huge staggered title over smoke, a paragraph that lights
 // up as you read, who I've worked with, a definition card, story + numbers, career, ethos, skills, FAQ.
@@ -16,7 +17,7 @@ import { HowDrum } from "./how-drum";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
-const CLIENTS = [["Citi", "/hero/clients/Citi.webp"], ["ViewQwest", "/hero/clients/Viewquest.webp"], ["Xerago", "/hero/clients/Xerago.webp"], ["QIIB", "/hero/clients/QIIB.webp"], ["Lyca", "/hero/clients/Lyca.webp"], ["Ujjivan", "/hero/clients/Ujjivan.webp"], ["Lakmē Academy", "/hero/clients/Lakme.webp"], ["Velammal", "/hero/clients/Velammal.webp"]] as const;
+const CLIENTS = [["Citi", withBasePath("/hero/clients/Citi.webp")], ["ViewQwest", withBasePath("/hero/clients/Viewquest.webp")], ["Xerago", withBasePath("/hero/clients/Xerago.webp")], ["QIIB", withBasePath("/hero/clients/QIIB.webp")], ["Lyca", withBasePath("/hero/clients/Lyca.webp")], ["Ujjivan", withBasePath("/hero/clients/Ujjivan.webp")], ["Lakmē Academy", withBasePath("/hero/clients/Lakme.webp")], ["Velammal", withBasePath("/hero/clients/Velammal.webp")]] as const;
 type Ch = { t: string; when: string; big: string; pts: string[]; stat?: [string, string] };
 const CHAPTERS: Ch[] = [
   { t: "Where I started", when: "2017 — 2021", big: "I learned to build before I designed.", pts: ["Computer Science degree, Madha Engineering College", "Learned how software is built, end to end", "Learned what makes a design easy — or hard — to build"] },

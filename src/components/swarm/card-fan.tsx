@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // A fanned hand of project screens under the hero button. It keeps cycling: the front card slides back into the
 // fan and the next one swings forward. Black and white by default; the card under the mouse fades into its real
 // colours (and the cycling pauses); a click opens that project. Drag the fan with the mouse (or swipe) to move
@@ -8,12 +9,12 @@ import { LiquidCard } from "./liquid-card";
 import { Pic } from "@/components/pic";
 
 export const FAN = [
-  { src: "/hero/shots/citi.webp", name: "Citi Hong Kong", href: "/work/hong-kong-website-revamp", a: 900 / 563, kind: "website redesign" },
-  { src: "/home/mo.webp", name: "Media Optimizer", href: "/work/media-optimizer", a: 1600 / 999, kind: "case study" },
-  { src: "/home/qiib-thumb.webp", name: "QIIB", href: "/work/qiib-digital-banking", a: 1.6, kind: "case study" },
-  { src: "/hero/shots/ua.webp", name: "Universal Asset", href: "/work/universal-asset", a: 900 / 506, kind: "case study" },
-  { src: "/home/vq-fnl.webp", name: "ViewQwest Fibernet Lite", href: "/work/viewquest-fnl", a: 1800 / 1124, kind: "case study" },
-  { src: "/home/udb-approach.webp", name: "Union Digital Bank", href: "/creative#udb", a: 1600 / 547, kind: "campaign" },
+  { src: withBasePath("/hero/shots/citi.webp"), name: "Citi Hong Kong", href: "/work/hong-kong-website-revamp", a: 900 / 563, kind: "website redesign" },
+  { src: withBasePath("/home/mo.webp"), name: "Media Optimizer", href: "/work/media-optimizer", a: 1600 / 999, kind: "case study" },
+  { src: withBasePath("/home/qiib-thumb.webp"), name: "QIIB", href: "/work/qiib-digital-banking", a: 1.6, kind: "case study" },
+  { src: withBasePath("/hero/shots/ua.webp"), name: "Universal Asset", href: "/work/universal-asset", a: 900 / 506, kind: "case study" },
+  { src: withBasePath("/home/vq-fnl.webp"), name: "ViewQwest Fibernet Lite", href: "/work/viewquest-fnl", a: 1800 / 1124, kind: "case study" },
+  { src: withBasePath("/home/udb-approach.webp"), name: "Union Digital Bank", href: "/creative#udb", a: 1600 / 547, kind: "campaign" },
 ] as const;
 
 export function CardFan({ active }: { active: boolean }) {
@@ -65,7 +66,7 @@ export function CardFan({ active }: { active: boolean }) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;              // new tab etc.: let the browser do it
     e.preventDefault();
     // the front card opens its project through the site's page transition (a plain link click it can catch)
-    const go = () => { const a = document.createElement("a"); a.href = href; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); };
+    const go = () => { const a = document.createElement("a"); a.href = withBasePath(href); a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); };
     const l = liquid.current;
     if (l?.ok) { l.splash(e.nativeEvent as unknown as PointerEvent); window.setTimeout(go, 320); } else go();
   };
@@ -135,7 +136,7 @@ export function CardFan({ active }: { active: boolean }) {
     <div ref={box} className="cf" style={{ height: h ? h * 1.45 : 0, ["--h" as string]: `${h}px` }} aria-label="Selected projects"
       onPointerDown={down} onPointerMove={dmove} onPointerUp={up} onPointerCancel={up}>
       {FAN.map((p, i) => (
-        <a key={p.src} className="cf-card" href={p.href} aria-label={`${p.name} — open ${p.kind}`} draggable={false} data-no-tx
+        <a key={p.src} className="cf-card" href={withBasePath(p.href)} aria-label={`${p.name} — open ${p.kind}`} draggable={false} data-no-tx
           onPointerEnter={(e) => enter(i, e)} onPointerMove={(e) => liquid.current?.move(e.nativeEvent)} onPointerLeave={leave} onClick={(e) => open(e, p.href, i)}
           onFocus={() => { hover.current = i; }} onBlur={() => { hover.current = -1; }}>
           <Pic src={p.src} alt="" loading="eager" decoding="async" draggable={false} />

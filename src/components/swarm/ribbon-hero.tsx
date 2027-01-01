@@ -1,14 +1,15 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Hero: your five major projects on a curved ribbon (after josesentis.com), with your name as glass in front.
 import { useEffect, useRef, type ReactNode } from "react";
 import { Ribbon, type RibbonItem } from "./ribbon";
 
 export const RIBBON: (RibbonItem & { label: string })[] = [
-  { src: "/home/mo.webp", aspect: 1600 / 999, label: "Media Optimizer" },
-  { src: "/home/qiib-thumb.webp", aspect: 1.6, label: "QIIB" },
-  { src: "/hero/shots/citi.webp", aspect: 900 / 563, label: "Citi HK" },
-  { src: "/home/udb-approach.webp", aspect: 1600 / 547, label: "Union Digital Bank" },
-  { src: "/hero/shots/ua.webp", aspect: 900 / 506, label: "Universal Asset" },
+  { src: withBasePath("/home/mo.webp"), aspect: 1600 / 999, label: "Media Optimizer" },
+  { src: withBasePath("/home/qiib-thumb.webp"), aspect: 1.6, label: "QIIB" },
+  { src: withBasePath("/hero/shots/citi.webp"), aspect: 900 / 563, label: "Citi HK" },
+  { src: withBasePath("/home/udb-approach.webp"), aspect: 1600 / 547, label: "Union Digital Bank" },
+  { src: withBasePath("/hero/shots/ua.webp"), aspect: 900 / 506, label: "Universal Asset" },
 ];
 
 export function RibbonHero({ active, isStatic, children }: { active: boolean; isStatic: boolean; children: ReactNode }) {

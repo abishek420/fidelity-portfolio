@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Project heroes — each one speaks the visual language of the work it introduces.
 // Citi HK: a wall of real pages scrolling in depth · Xerago: components assembling into a site
 // Media Optimizer: 77 tangled rules collapsing into one 9-step flow · Universal Asset: assets streaming into the plugin
@@ -34,7 +35,7 @@ function CitiWall() {
       <div className="hx-wall">{cols.map((c) => {
         const list = [0, 1, 2, 3].map((i) => HK[(c * 3 + i) % HK.length]);
         return <div key={c} className="hx-col" style={{ "--dur": `${46 + (c % 3) * 14}s`, "--dir": c % 2 ? "reverse" : "normal" } as React.CSSProperties}>
-          <div className="hx-track">{[...list, ...list].map((k, i) => <img key={i} src={`/cs/citi-hk/${k}-w.webp`} width={360} height={1100} alt="" loading={i < 4 ? "eager" : "lazy"} />)}</div>
+          <div className="hx-track">{[...list, ...list].map((k, i) => <img key={i} src={withBasePath(`/cs/citi-hk/${k}-w.webp`)} width={360} height={1100} alt="" loading={i < 4 ? "eager" : "lazy"} />)}</div>
         </div>;
       })}</div>
     </div>
@@ -117,8 +118,8 @@ function UaStory() {
   return (
     <div ref={ref} className="hx-stage hx-ua2" aria-hidden="true">
       <div className="hx-tabs">{SRC.map((n, i) => <span key={n} className="hx-tab mono" style={{ "--i": i } as React.CSSProperties}><i />{n}</span>)}</div>
-      <div className="hx-ua-panel"><p className="mono"><img src="/universal-asset/logo-icon-sm.webp" alt="" />UNIVERSAL ASSET</p><img src="/universal-asset/screens/01-search.webp" alt="" /></div>
-      <div className="hx-ua-frame"><p className="mono">FRAME · HOMEPAGE</p><div className="hx-ua-slot"><img className="hx-ua-img" src="/universal-asset/tea-window.webp" alt="" /><span className="hx-ua-badge mono" data-s="preview" /></div></div>
+      <div className="hx-ua-panel"><p className="mono"><img src={withBasePath("/universal-asset/logo-icon-sm.webp")} alt="" />UNIVERSAL ASSET</p><img src={withBasePath("/universal-asset/screens/01-search.webp")} alt="" /></div>
+      <div className="hx-ua-frame"><p className="mono">FRAME · HOMEPAGE</p><div className="hx-ua-slot"><img className="hx-ua-img" src={withBasePath("/universal-asset/tea-window.webp")} alt="" /><span className="hx-ua-badge mono" data-s="preview" /></div></div>
       <p className="hx-ua-cap"><span className="mono">01 / 03</span><b>{STEPS[0]}</b></p>
     </div>
   );
@@ -142,7 +143,7 @@ function QiibWeave() {
   return (
     <div ref={ref} className="hx-stage hx-qiib" aria-hidden="true">
       <div className="hx-qk">{[0, 1, 2, 3].map((i) => <span key={i} style={{ "--r": `${i * 90}deg` } as React.CSSProperties}>{[0, 1, 2].map((j) => <i key={j} />)}</span>)}</div>
-      <div className="hx-qshot"><img className="before" src="/home/qiib-before.webp" alt="" /><img className="after" src="/home/qiib-after.webp" alt="" />
+      <div className="hx-qshot"><img className="before" src={withBasePath("/home/qiib-before.webp")} alt="" /><img className="after" src={withBasePath("/home/qiib-after.webp")} alt="" />
         {NOTES.map((t, i) => <span key={t} className="hx-note" style={{ "--i": i } as React.CSSProperties}>{t}</span>)}</div>
       <p className="hx-ar" dir="rtl" lang="ar">الدولي الإسلامي</p>
     </div>

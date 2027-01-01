@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import { useEffect, useRef, useState } from "react";
 import { motionOn } from "@/lib/prefs";
 
@@ -22,7 +23,7 @@ export function ArchiveList({ items }: { items: Item[] }) {
     <ol className="arc-list">
       {items.map((a, i) => (
         <li key={a.number} ref={(el) => { refs.current[i] = el; }} data-i={i} data-open={open === i}>
-          <a href={a.href} target="_blank" rel="noreferrer" className="arc-row" onFocus={() => setOpen(i)} onPointerEnter={() => setOpen(i)}>
+          <a href={withBasePath(a.href)} target="_blank" rel="noreferrer" className="arc-row" onFocus={() => setOpen(i)} onPointerEnter={() => setOpen(i)}>
             <span className="mono muted">A.{a.number}</span>
             <span className="arc-title">{a.title}</span>
             <span className="mono muted">{a.category.toUpperCase()}</span>

@@ -1,3 +1,4 @@
+import { withBasePath } from "@/lib/base-path";
 import { howIWork, moreWork, recognition, creative, portrait } from "@/content/home";
 import { archive, archiveHref } from "@/content/archive";
 import { site } from "@/content/site";
@@ -56,7 +57,7 @@ export function Recognition() {
         <h2 id="rec-title" className="h3" data-fx="lines">{recognition.title}</h2>
         <p data-fx="rise">{recognition.line}</p>
         <p className="muted" data-fx="rise">My part: {recognition.role}</p>
-        <a className="link" href={recognition.href} target="_blank" rel="noreferrer">See the finalists ↗</a>
+        <a className="link" href={withBasePath(recognition.href)} target="_blank" rel="noreferrer">See the finalists ↗</a>
       </div>
       <div className="rec-phones" data-fx="assemble">
         {recognition.images.map((src, i) => (
@@ -83,7 +84,7 @@ export function Archive() {
       <p className="mono label">09 · ARCHIVE</p>
       <h2 id="arc-title" className="h2" data-fx="lines">Earlier work.</h2>
       <ArchiveList items={archive.map((a) => ({ ...a }))} />
-      <a className="link" href={archiveHref} target="_blank" rel="noreferrer">Everything on Behance ↗</a>
+      <a className="link" href={withBasePath(archiveHref)} target="_blank" rel="noreferrer">Everything on Behance ↗</a>
     </section>
   );
 }
@@ -114,7 +115,7 @@ export function Closing() {
       <h2 id="close-title" className="close-title" data-fx="lines">Let’s build the next system.</h2>
       <div className="close-actions" data-fx="rise">
         <CopyEmail email={site.email} />
-        <a className="btn" href="/resume.pdf">Resume ↓</a>
+        <a className="btn" href={withBasePath("/resume.pdf")}>Resume ↓</a>
         <a className="btn" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
         <a className="btn" href={site.behance} target="_blank" rel="noreferrer">Behance ↗</a>
       </div>

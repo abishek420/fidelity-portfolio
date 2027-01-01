@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Home hero — "Galaxy". Fine streaks of warm light spiral down into a dark vortex (inspired by Riotters R&D's
 // galaxy scene; our own build). Each scroll / swipe / arrow key glides the camera to the next of three moments:
 //   1. close on the vortex + name      2. pulling back and rising + "systems and stories"
@@ -291,7 +292,7 @@ export function GalaxyHero({ active, ready, still, api, name }: {
   const toWork = (e: React.MouseEvent) => { e.preventDefault(); window.scrollTo({ top: window.innerHeight * 1.5, behavior: "smooth" }); };
   return (
     <div ref={root} className="cv gx" data-keep>
-      <div className="cv-cave"><img className="cv-poster" src="/hero/galaxy-poster.webp" alt="" fetchPriority="high" /></div>
+      <div className="cv-cave"><img className="cv-poster" src={withBasePath("/hero/galaxy-poster.webp")} alt="" fetchPriority="high" /></div>
       <div className="cv-shade" aria-hidden="true" />
       <div className="cv-content">
         <div className="cv-cards">

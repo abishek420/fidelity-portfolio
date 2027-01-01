@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Home hero — "Cinematic depth" (recipe: uberdesigner "alpha-project").
 // A flight down an ice cave drawn in WebGL from 60 rendered frames, each with a depth map, so the cave shifts in 3D
 // under the mouse. Each scroll / swipe / arrow key glides the camera to the next of three moments:
@@ -12,8 +13,8 @@ import { useEffect, useRef, type MutableRefObject } from "react";
 export type HeroApi = { can: (dir: number) => boolean; go: (dir: number) => void };
 
 const FRAMES = 60;
-const src = (i: number) => `/hero/cave/cave-${String(i * 2).padStart(3, "0")}.jpg`;
-const dep = (i: number) => `/hero/cave/depth-${String(i * 2).padStart(3, "0")}.webp`;
+const src = (i: number) => withBasePath(`/hero/cave/cave-${String(i * 2).padStart(3, "0")}.jpg`);
+const dep = (i: number) => withBasePath(`/hero/cave/depth-${String(i * 2).padStart(3, "0")}.webp`);
 const STOPS = [0, 0.52, 1]; // the three moments, in scroll progress
 const TIMING = {
   hero: { exit: [0.16, 0.28] as const },

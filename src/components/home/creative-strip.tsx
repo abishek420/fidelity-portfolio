@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -37,7 +38,7 @@ export function CreativeStrip({ items }: { items: Item[] }) {
       <ul className="cs-track">
         {items.map((c, i) => (
           <li key={c.title} className="cs-card" data-center={i === 0}>
-            <a href={c.href}>
+            <a href={withBasePath(c.href)}>
               <img src={c.image} alt={`${c.title}, ${c.tag}`} loading="lazy" />
               <span className="mono"><b>{c.title}</b> · {c.tag.toUpperCase()}</span>
             </a>

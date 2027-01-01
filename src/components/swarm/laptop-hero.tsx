@@ -1,4 +1,5 @@
 "use client";
+import { withBasePath } from "@/lib/base-path";
 // Home hero: a premium laptop drawn in CSS 3D (no model files, so it stays light).
 // INTRO (once): your six project screens fan out in a curved row, drift, gather into one stack and drop into
 // the laptop, which turns to face you while its lid opens; the screen lights up and your name rises behind it.
@@ -8,12 +9,12 @@
 import { useCallback, useEffect, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 
 export const PROJECTS = [
-  { src: "/hero/laptop/citi.webp", name: "Citi Hong Kong", type: "Website redesign", href: "/work/hong-kong-website-revamp" },
-  { src: "/hero/laptop/ua.webp", name: "Universal Asset", type: "Case study · Figma plugin", href: "/work/universal-asset" },
-  { src: "/hero/laptop/qiib.webp", name: "QIIB", type: "Case study · UX audit + redesign", href: "/work/qiib-digital-banking" },
-  { src: "/hero/laptop/vq.webp", name: "ViewQwest Fibernet Lite", type: "Case study · Conversion", href: "/work/viewquest-fnl" },
-  { src: "/hero/laptop/mo.webp", name: "Media Optimizer", type: "Case study · Enterprise product", href: "/work/media-optimizer" },
-  { src: "/hero/laptop/xerago.webp", name: "Xerago.ai", type: "Website redesign", href: "/work/xerago-ai-website-revamp" },
+  { src: withBasePath("/hero/laptop/citi.webp"), name: "Citi Hong Kong", type: "Website redesign", href: "/work/hong-kong-website-revamp" },
+  { src: withBasePath("/hero/laptop/ua.webp"), name: "Universal Asset", type: "Case study · Figma plugin", href: "/work/universal-asset" },
+  { src: withBasePath("/hero/laptop/qiib.webp"), name: "QIIB", type: "Case study · UX audit + redesign", href: "/work/qiib-digital-banking" },
+  { src: withBasePath("/hero/laptop/vq.webp"), name: "ViewQwest Fibernet Lite", type: "Case study · Conversion", href: "/work/viewquest-fnl" },
+  { src: withBasePath("/hero/laptop/mo.webp"), name: "Media Optimizer", type: "Case study · Enterprise product", href: "/work/media-optimizer" },
+  { src: withBasePath("/hero/laptop/xerago.webp"), name: "Xerago.ai", type: "Website redesign", href: "/work/xerago-ai-website-revamp" },
 ] as const;
 
 export type HeroApi = { can: (dir: number) => boolean; go: (dir: number) => void };
@@ -141,7 +142,7 @@ export function LaptopHero({ active, ready, still, api, children }: {
           <div className="lh-lid">
             <div className="lh-lid-back" aria-hidden="true" />
             <div className="lh-lid-front">
-              <a ref={screen} className="lh-screen" href={p.href} aria-label={`Open ${p.name} case study`}>
+              <a ref={screen} className="lh-screen" href={withBasePath(p.href)} aria-label={`Open ${p.name} case study`}>
                 {PROJECTS.map((pr, i) => (
                   <img key={pr.src} src={pr.src} alt={i === idx ? `${pr.name} — ${pr.type}` : ""} data-on={i === idx} data-past={i < idx}
                     decoding="async" draggable={false} />
@@ -164,7 +165,7 @@ export function LaptopHero({ active, ready, still, api, children }: {
             <button key={pr.src} type="button" role="tab" aria-selected={i === idx} aria-label={pr.name} className="lh-dot" onClick={() => setIdx(i)} />
           ))}
         </div>
-        <a className="btn lg lh-open" href={p.href}>View case ↗</a>
+        <a className="btn lg lh-open" href={withBasePath(p.href)}>View case ↗</a>
       </div>
       <p className="mono lh-hint lh-ui" aria-hidden="true"><i />{idx < PROJECTS.length - 1 ? "SCROLL · NEXT PROJECT" : "SCROLL · CONTINUE"}</p>
     </div>
