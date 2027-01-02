@@ -34,11 +34,12 @@ export function OrbitHero({ active, ready = true, children }: { active: boolean;
   const introDone = useRef(false);
   const prog = useRef({ p: 0, ps: 0, touched: false, hold: 0 }); // scroll progress, kept across re-renders
 
-  // the galaxy behind the hero (Riotters R&D galaxy scene): desktop with motion on only
+  // the galaxy behind the hero (Riotters R&D galaxy scene): motion on only; phones get a lighter version
   useEffect(() => {
     const el = sky.current; if (!el) return;
     const html = document.documentElement;
-    const ok = () => window.innerWidth >= 760 && html.dataset.motion !== "off" && html.dataset.recruiter !== "on";
+    const ok = () => html.dataset.motion !== "off" && html.dataset.recruiter !== "on";
+    const phone = window.innerWidth < 760;
     if (!ok()) return;
     let dead = false, raf = 0, lastSpin = 0;
     const paper = () => html.dataset.theme !== "blueprint";
@@ -54,7 +55,9 @@ export function OrbitHero({ active, ready = true, children }: { active: boolean;
       if (dead) return;
       const make = (webgl: boolean) => {
         const g = createGalaxyScene(el, {
-          paper: paper(), forceWebGL: webgl, zoom: zoomTo.current, onReady: () => el.setAttribute("data-on", ""),
+          paper: paper(), forceWebGL: webgl, zoom: zoomTo.current,
+          // phones: fewer particles, lower resolution (the scene still lowers itself further if it runs slow)
+          ...(phone ? { count: 28_000, stars: 3_000, maxDpr: 1, bloom: 0.55 } : {}), onReady: () => el.setAttribute("data-on", ""),
           // WebGPU failed on this machine: start again on WebGL 2 (once)
           onLost: () => { if (dead || webgl) return; setTimeout(() => { if (dead) return; galaxy.current?.destroy(); make(true); }, 0); },
         }) as Galaxy;

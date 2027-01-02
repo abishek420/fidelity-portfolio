@@ -623,7 +623,7 @@ export function createGalaxyScene(container, settings = {}) {
   const resize = () => {
     const w = Math.max(container.clientWidth, 1)
     const h = Math.max(container.clientHeight, 1)
-    renderer.setPixelRatio(tunedDpr ?? Math.min(window.devicePixelRatio || 1, MAX_DPR))
+    renderer.setPixelRatio(tunedDpr ?? Math.min(window.devicePixelRatio || 1, cfg.maxDpr ?? MAX_DPR))
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     // tall screens: widen the view so the vortex still fits

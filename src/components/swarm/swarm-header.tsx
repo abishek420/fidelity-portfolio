@@ -3,7 +3,7 @@ import { withBasePath, normalizeRoute } from "@/lib/base-path";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { A_PATH } from "@/components/swarm/a-mark";
+import { JabMark } from "./jab-mark";
 import { MenuDots } from "@/components/swarm/menu-dots";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -65,7 +65,7 @@ export function SwarmHeader() {
   const state = open ? (closing ? "closing" : "open") : "closed";
   return (
     <header className="sw-head" data-open={open && !closing} data-menu={state}>
-      <Link href="/" className="mono sw-brand"><svg className="sw-logo" viewBox="-6 -6 112 112" aria-hidden="true"><path d={A_PATH} fillRule="evenodd" /></svg>ABISHEK <span className="muted">©26 · {site.role.toUpperCase()}</span></Link>
+      <Link href="/" className="mono sw-brand" aria-label={`${site.name}, home`}><JabMark /></Link>
       <nav aria-label="Main" className="mono sw-desk">
         <button type="button" className="mn-toggle lg" aria-expanded={open && !closing} aria-controls="sw-menu" onClick={toggle}>
           <span>{open && !closing ? "CLOSE" : "MENU"}</span><b aria-hidden="true" />

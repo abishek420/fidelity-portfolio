@@ -14,7 +14,7 @@ import { OrbitHero, heroStep } from "@/components/swarm/orbit-hero";
 import { smokeIn } from "@/components/swarm/text-fx";
 import { RecArena } from "@/components/swarm/rec-arena";
 import { liquidGlass } from "@/components/swarm/liquid-glass";
-import { ALoader } from "@/components/swarm/a-loader";
+import { JabLoader } from "@/components/swarm/jab-loader";
 import { aCanvas, A_PATH } from "@/components/swarm/a-mark";
 import { BeforeAfter, Creative } from "@/components/swarm/more-scenes";
 import { ArchiveScene } from "@/components/swarm/archive-scene";
@@ -352,10 +352,9 @@ export function Swarm() {
     <main ref={root} id="main" tabIndex={-1} className={`sw ${isStatic ? "sw-static" : ""}`} data-own-scroll>
       <div ref={host} className="sw-gl" aria-hidden="true" />
       <SwarmHeader />
-      {compiling ? <ALoader
-        onShape={(r) => { const f = field.current; if (f) f.to(f.sample(aCanvas(r.width, r.height), Math.round(r.width), Math.round(r.height), { x: r.left, y: r.top, w: r.width, h: r.height }, { color: false, density: 1.4, size: 2.6 }), 1.0); }}
-        onRelease={() => { const f = field.current; if (f) f.to(f.grid([]), 1.2); }}
-        onType={() => {}} onRender={() => setRendered(0)} onDone={() => { setCompiling(false); releaseHero(); }} /> : null}
+      {compiling ? <JabLoader
+        onRender={() => { const f = field.current; if (f) f.to(f.grid([]), 1.2); setRendered(0); }}
+        onDone={() => { setCompiling(false); releaseHero(); }} /> : null}
 
       <section className="sw-scene sw-hero" data-scene="0" data-active={scene === 0} data-rendered={isStatic || rendered === 0} aria-labelledby="sw-name">
         <OrbitHero active={scene === 0 && !isStatic} ready={!compiling}>
