@@ -38,9 +38,9 @@ export const cases: Case[] = [
   },
   {
     slug: "media-optimizer", type: "Case study", title: "Media Optimizer", kicker: "ENTERPRISE PRODUCT · SOLE UX DESIGNER",
-    line: "A media workflow with 77 rules nobody could follow, rebuilt into one guided 9-step flow with safe rollback.",
+    line: "Sole UX designer for a nine-step tracking-tag migration flow with validation, mismatch checks, consent checkpoints and safe rollback. A pixel-centric model consolidated 77 tracking rules into 5 in a sample implementation.",
     meta: [["Role", "Sole UX designer"], ["Product", "Enterprise SaaS"], ["Flow", "9 guided steps"], ["Company", "Xerago"]],
-    stat: ["77 → 5", "rules, one clear flow"], hero: withBasePath("/home/mo.webp"), heroA: 1.6, shrink: true,
+    stat: ["77 → 5", "tracking rules, consolidated in a sample implementation"], hero: withBasePath("/home/mo.webp"), heroA: 1.6, shrink: true,
     blocks: [{ k: "embed", n: "01", h: "Walk through the case study.", p: "The full case study as an interactive Figma presentation. Use the arrows inside, or open it full screen.", poster: withBasePath("/home/mo.webp"), count: "25 slides", src: "https://embed.figma.com/proto/MX0U8BbYpYSjwuQsoCJnc1/Case-Studies?node-id=2754-2674&scaling=min-zoom&content-scaling=fixed&page-id=2712%3A21&embed-host=share", open: "https://www.figma.com/proto/MX0U8BbYpYSjwuQsoCJnc1/Case-Studies?node-id=2754-2674&scaling=min-zoom&content-scaling=fixed&page-id=2712%3A21" }],
   },
   {

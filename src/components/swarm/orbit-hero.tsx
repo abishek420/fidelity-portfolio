@@ -6,6 +6,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Orbit } from "./orbit";
 import { CardFan } from "./card-fan";
 import { SilkText } from "./silk-text";
+import { afterLoad } from "@/lib/after-load";
 import { VaporType } from "../pages/vapor-type";
 
 // only the major projects, all as flat landscape thumbnails at their real ratios
@@ -51,7 +52,8 @@ export function OrbitHero({ active, ready = true, children }: { active: boolean;
       const i = x?.info, sw = /swiftshader|llvmpipe|software|cpu/i.test(`${i?.vendor} ${i?.architecture} ${i?.description}`);
       return x && !x.isFallbackAdapter && !sw ? x : null;
     });
-    Promise.all([import("./galaxy-scene"), adapter]).then(([{ createGalaxyScene }, a]) => {
+    // the 3D engine loads after the first screen: it never delays the page, and the galaxy fades in once ready
+    const stopWait = afterLoad(() => Promise.all([import("./galaxy-scene"), adapter]).then(([{ createGalaxyScene }, a]) => {
       if (dead) return;
       const make = (webgl: boolean) => {
         const g = createGalaxyScene(el, {
@@ -71,12 +73,12 @@ export function OrbitHero({ active, ready = true, children }: { active: boolean;
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
-    }).catch(() => {});
+    }).catch(() => {}));
     const mo = new MutationObserver(() => galaxy.current?.setPaper(paper()));
     mo.observe(html, { attributes: true, attributeFilter: ["data-theme"] });
     const mv = (e: PointerEvent) => galaxy.current?.setPointer(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
     addEventListener("pointermove", mv, { passive: true });
-    return () => { dead = true; cancelAnimationFrame(raf); mo.disconnect(); removeEventListener("pointermove", mv); galaxy.current?.destroy(); galaxy.current = null; };
+    return () => { dead = true; stopWait(); cancelAnimationFrame(raf); mo.disconnect(); removeEventListener("pointermove", mv); galaxy.current?.destroy(); galaxy.current = null; };
   }, []);
   useEffect(() => {
     galaxy.current?.setActive(active);

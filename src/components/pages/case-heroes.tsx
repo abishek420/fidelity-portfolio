@@ -79,14 +79,14 @@ function MoTangle() {
     const n = { v: 77 };
     if (!still()) {
       gsap.timeline({ delay: 0.6 }).to(st, { t: 0.5, duration: 2.2, ease: "power3.inOut" }).to(n, { v: 5, duration: 2.2, ease: "power3.inOut", onUpdate: () => (lab.textContent = String(Math.round(n.v))) }, 0)
-        .to(st, { t: 1, duration: 1.8, ease: "power3.inOut", onStart: () => (sub.textContent = "rules → one 9-step flow") }, "+=0.3");
-    } else { lab.textContent = "5"; sub.textContent = "rules → one 9-step flow"; }
+        .to(st, { t: 1, duration: 1.8, ease: "power3.inOut", onStart: () => (sub.textContent = "tracking rules in a sample model") }, "+=0.3");
+    } else { lab.textContent = "5"; sub.textContent = "tracking rules in a sample model"; }
     const mv = (e: PointerEvent) => { const r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
     const ro = new ResizeObserver(() => ({ g, W, H } = fit(c))); ro.observe(c);
     addEventListener("pointermove", mv, { passive: true }); raf = requestAnimationFrame(draw);
     return () => { themeMo.disconnect(); cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("pointermove", mv); };
   }, []);
-  return <div ref={ref} className="hx-stage hx-mo" aria-hidden="true"><canvas /><p className="hx-mo-count mono"><b>77</b><span>rules nobody could follow</span></p></div>;
+  return <div ref={ref} className="hx-stage hx-mo" aria-hidden="true"><canvas /><p className="hx-mo-count mono"><b>77</b><span>tracking rules before regrouping</span></p></div>;
 }
 
 /* ---------- Universal Asset: 15 tabs → one plugin → licence on the layer (a readable 3-step loop) ---------- */

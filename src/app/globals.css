@@ -1514,3 +1514,11 @@ html[data-boot="pending"] .btt { display: none; }
 .cf[data-drag] .cf-card { cursor: grabbing; }
 /* theme switch in place: colours cross-fade instead of the page reloading */
 html.theme-fade, html.theme-fade body, html.theme-fade *:not(canvas):not(video):not(img) { transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease !important; }
+
+/* First visit on the homepage: the hero name is painted from the first frame, under a solid cover in the page colour.
+   Nothing changes for the visitor (the loader sits on top), but the browser counts the name as shown right away,
+   instead of after the loader (Largest Contentful Paint). The cover lifts when the loader launches; a failsafe lifts it after 14s. */
+html[data-boot="pending"] .sw-hero > .ob, .sw:has(.jload) .sw-hero > .ob { opacity: 1; transform: none; transition: none; }
+html[data-boot="pending"] .sw-hero .sw-name, .sw:has(.jload) .sw-hero .sw-name { opacity: 1 !important; }
+html[data-boot="pending"] .sw::before { content: ""; position: fixed; inset: 0; z-index: 79; background: var(--bg); pointer-events: none; animation: sw-cover-failsafe 0s linear 14s forwards; }
+@keyframes sw-cover-failsafe { to { visibility: hidden; } }

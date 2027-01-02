@@ -21,9 +21,9 @@ const CLIENTS = [["Citi", withBasePath("/hero/clients/Citi.webp")], ["ViewQwest"
 type Ch = { t: string; when: string; big: string; pts: string[]; stat?: [string, string] };
 const CHAPTERS: Ch[] = [
   { t: "Where I started", when: "2017 — 2021", big: "I learned to build before I designed.", pts: ["Computer Science degree, Madha Engineering College", "Learned how software is built, end to end", "Learned what makes a design easy — or hard — to build"] },
-  { t: "The switch", when: "2021 — 2024", big: "From writing code to designing the experience.", pts: ["Web developer → UI/UX designer at RVM Digital", "Redesigned online shopping journeys"], stat: ["+33%", "more purchases after a checkout redesign"] },
+  { t: "The switch", when: "2021 — 2024", big: "From writing code to designing the experience.", pts: ["Web developer → UI/UX designer at RVM Digital", "Redesigned online shopping journeys"], stat: ["+33%", "purchase uplift my checkout UX contributed to"] },
   { t: "Design + build", when: "2024 — 2025", big: "Designing screens and shipping them, side by side.", pts: ["UI designer and web developer at GNXTACE", "Responsive products for real clients"] },
-  { t: "What I do now", when: "2025 — today", big: "Big, complex products — made simple.", pts: ["Media Optimizer: one guided flow for a messy enterprise task", "Universal Asset: a Figma plugin for 15 stock libraries", "Banking work for Citi and QIIB; a MARKies 2026 finalist"], stat: ["77 → 5", "rules, one clear flow"] },
+  { t: "What I do now", when: "2025 — today", big: "Big, complex products — made simple.", pts: ["Media Optimizer: one guided flow for a messy enterprise task", "Universal Asset: a Figma plugin for 15 stock libraries", "Banking work for Citi and QIIB; a MARKies 2026 finalist"], stat: ["77 → 5", "tracking rules, consolidated in a sample implementation"] },
   { t: "What's next", when: "2026 →", big: "A senior product design role on a team that ships.", pts: ["Enterprise tools, fintech, platforms", "Based in Chennai · open to remote and relocation"] },
 ];
 const FAQ = [

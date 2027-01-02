@@ -15,6 +15,7 @@ import { smokeIn } from "@/components/swarm/text-fx";
 import { RecArena } from "@/components/swarm/rec-arena";
 import { liquidGlass } from "@/components/swarm/liquid-glass";
 import { JabLoader } from "@/components/swarm/jab-loader";
+import { useAfterLoad } from "@/lib/after-load";
 import { aCanvas, A_PATH } from "@/components/swarm/a-mark";
 import { BeforeAfter, Creative } from "@/components/swarm/more-scenes";
 import { ArchiveScene } from "@/components/swarm/archive-scene";
@@ -331,6 +332,13 @@ export function Swarm() {
   void uaChapters;
 
   const isStatic = live === false;
+  // plain mode (no WebGL, motion off or recruiter mode) has no loader: mark the intro as done so nothing waits for it
+  useEffect(() => {
+    if (live !== false) return;
+    const h = document.documentElement;
+    if (h.dataset.boot !== "done") { h.dataset.boot = "done"; try { sessionStorage.setItem("fx-booted", "1"); } catch {} window.dispatchEvent(new Event("fx:booted")); }
+  }, [live]);
+  const late = useAfterLoad();   // client logos load after the first screen
   // images load section by section: the one on screen and its neighbours (or, in the plain modes, as they near the screen)
   useEffect(() => {
     const el = root.current; if (!el) return;
@@ -372,7 +380,7 @@ export function Swarm() {
         <p className="mono label" data-keep>02 · TRUSTED BY</p>
         <h2 id="sw-proof-title" className="sw-h2" data-keep>Banks · Telcos · <span className="serif">Education</span> · Enterprise</h2>
         <div className="sw-logos" data-keep>
-          {clients.map((c) => <img fetchPriority="low" decoding="async" key={c.name} src={c.logo} alt={c.name} data-tall={"tall" in c ? "true" : undefined} />)}
+          {clients.map((c) => <img fetchPriority="low" decoding="async" key={c.name} src={late ? c.logo : undefined} alt={c.name} data-tall={"tall" in c ? "true" : undefined} />)}
         </div>
         <a className="sw-award lg" href="https://awards.marketing-interactive.com/markies-sg/2026-finalists/" target="_blank" rel="noreferrer" data-keep>
           <span className="mono">★ FINALIST · MARKIES 2026</span>

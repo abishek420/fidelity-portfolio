@@ -6,7 +6,7 @@ export const workProjects = [
   { slug: "universal-asset", n: "02", title: "Universal Asset", client: "Own product", kind: "Figma plugin", role: "Designed + built", tags: ["Product"],
     chips: ["Figma plugin", "15 sources", "Licence on the layer"], images: [withBasePath("/hero/shots/ua.webp"), withBasePath("/universal-asset/screens/01-search.webp"), withBasePath("/universal-asset/screens/09-handoff.webp")] },
   { slug: "media-optimizer", n: "03", title: "Media Optimizer", client: "Enterprise SaaS", kind: "Enterprise migration", role: "Sole UX designer", tags: ["Enterprise", "Product"],
-    chips: ["9-step migration flow", "77 → 5 tracking rules", "Safe rollback"], images: [withBasePath("/home/mo.webp")] },
+    chips: ["9-step migration flow", "77 → 5 tracking rules (sample)", "Safe rollback"], images: [withBasePath("/home/mo.webp")] },
   { slug: "qiib-digital-banking", n: "04", title: "QIIB Digital Banking", client: "QIIB · Qatar", kind: "UX audit + redesign", role: "UX audit · redesign", tags: ["Banking"],
     chips: ["Card discovery", "Task-based shortcuts", "Arabic RTL"], images: [withBasePath("/home/qiib-thumb.webp"), withBasePath("/home/qiib-after.webp")] },
   { slug: "viewquest-fnl", n: "05", title: "ViewQwest Fibernet Lite", client: "ViewQwest · Singapore", kind: "B2B conversion strategy", role: "UX audit · landing redesign", tags: ["Web"],
@@ -66,9 +66,9 @@ export const creativeChapters = [
 ] as const;
 
 export const journey = [
-  { years: "2025 — now", org: "Xerago", role: "UX/UI Designer · Senior Executive", points: ["Universal Asset Figma plugin, designed + built", "Sole UX on Media Optimizer: 77 → 5 rules", "QIIB and Absa Kenya UX audits", "Citi digital initiatives"] },
+  { years: "2025 — now", org: "Xerago", role: "UX/UI Designer · Senior Executive", points: ["Universal Asset Figma plugin, designed + built", "Sole UX on Media Optimizer: 77 → 5 tracking rules (sample)", "QIIB and Absa Kenya UX audits", "Citi digital initiatives"] },
   { years: "2024 — 2025", org: "GNXTACE", role: "UI Designer · Web Developer", points: ["Responsive client experiences", "eCommerce navigation and checkout", "Mobile behaviour"] },
-  { years: "2021 — 2024", org: "Purplesoft → RVM Digital", role: "Web Developer → UI/UX Designer", points: ["From front-end code into UX", "Checkout UX: +25% clicks, +33% purchases", "IA, navigation, hierarchy"] },
+  { years: "2021 — 2024", org: "Purplesoft → RVM Digital", role: "Web Developer → UI/UX Designer", points: ["From front-end code into UX", "Checkout UX: contributed to +25% clicks, +33% purchases", "IA, navigation, hierarchy"] },
   { years: "2017 — 2021", org: "Madha Engineering College", role: "BE · Computer Science", points: ["Where the code came from"] },
 ] as const;
 

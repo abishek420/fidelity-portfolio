@@ -40,8 +40,8 @@ export const flagships: Flagship[] = [
   },
   {
     n: "03", client: "Enterprise SaaS", title: "Media Optimizer", kind: "Enterprise migration · sole UX designer",
-    line: "Product design for an enterprise SaaS platform, built on a consistent UX system.",
-    chips: ["9-step migration flow", "77 → 5 tracking rules", "Safe rollback"],
+    line: "Sole UX designer for a nine-step tracking-tag migration flow, with validation and safe rollback built in.",
+    chips: ["9-step migration flow", "77 → 5 tracking rules (sample)", "Safe rollback"],
     image: withBasePath("/home/mo.webp"),
     href: "/work/media-optimizer", frame: "P.03 / MEDIA OPTIMIZER / APP",
   },
